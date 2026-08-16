@@ -36,3 +36,14 @@ Log do que foi feito, projeto a projeto.
 
 - Adicionadas células no `projects/iris/notebook.ipynb` (Nível 1-3 de `docs/conceitos-estatisticos.md`): histograma por variável, assimetria (skew), boxplot de outliers, matriz de correlação (heatmap), boxplot por espécie (categórica vs numérica).
 - Notebook reexecutado do início ao fim com sucesso (4 gráficos gerados sem erro).
+
+## 2026-08-16 (continuação 5) — README e primeiro commit
+
+- Corrigido `docs/conceitos-estatisticos.md`: desvio padrão e variância eram tratados como o mesmo conceito, agora estão separados com explicação da relação entre os dois (variância = passo intermediário em unidade², desvio padrão = raiz da variância, na unidade original).
+- Criado `README.md` com visão geral do projeto, como rodar (`uv sync`), estrutura de pastas e comando padrão de download de dataset.
+- Primeiro commit feito (`88598a7`): ambiente, docs, `.gitignore`, e o projeto Iris completo (dataset-metadata.json + notebook). Dados brutos (`raw/`) e `.venv` ficam de fora, como planejado.
+
+## 2026-08-16 (continuação 6) — Reorganização do roteiro de conceitos
+
+- `docs/conceitos-estatisticos.md` removido e substituído por `docs/conceitos/`, com 8 arquivos numerados na ordem de um projeto de ML (extração → tratamento → descritiva → distribuição → relação entre variáveis → preparação para modelos → avaliação → inferência), mais um `README.md` de índice. Ver `docs/decisions.md` pro raciocínio da reorganização.
+- Cada arquivo novo já vem com explicação completa, exemplos de código e checkboxes de progresso — inclui as seções de extração e tratamento de dados discutidas, que antes não existiam.

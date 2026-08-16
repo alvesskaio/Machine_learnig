@@ -33,3 +33,19 @@ Registro de decisões tomadas no projeto, com data e motivo.
   uv run kaggle datasets metadata <owner>/<slug> -p Datasets/<slug>
   ```
 - **Motivo:** o usuário quer praticar tratamento/limpeza de dados como parte do aprendizado, então precisa de um lugar separado pra salvar versões processadas sem sobrescrever o dado original (`raw/` intocado vs `processed/` editável). O `dataset-metadata.json` fica versionado porque é pequeno e é justamente o contexto (descrição, licença) que ajuda a entender o dataset — vale manter no histórico do projeto em vez de precisar rebaixar toda vez. Nome = slug exato do Kaggle evita ambiguidade sobre qual dataset é (vs. um apelido curto que poderia colidir ou perder a rastreabilidade com a fonte original).
+
+## 2026-08-16 — Roteiro de conceitos: um arquivo por passo do pipeline (`docs/conceitos/`)
+
+- **Decisão:** substituir o arquivo único `docs/conceitos-estatisticos.md` por uma pasta `docs/conceitos/` com 8 arquivos numerados, cada um cobrindo um passo de um projeto de ML, na ordem em que aparecem na prática:
+  ```
+  docs/conceitos/
+  ├── 01-extracao-de-dados.md
+  ├── 02-tratamento-de-dados.md
+  ├── 03-estatistica-descritiva.md
+  ├── 04-distribuicao.md
+  ├── 05-relacao-entre-variaveis.md
+  ├── 06-preparacao-para-modelos.md
+  ├── 07-avaliacao-de-modelos.md
+  └── 08-inferencia-estatistica.md
+  ```
+- **Motivo:** o arquivo único cresceria indefinidamente e misturava níveis de abstração — no rascunho inicial, extração/tratamento de dados (que não são conceitos de estatística) chegaram a ficar dentro de uma seção nomeada "estatística". Cogitamos separar por **área de conhecimento** (`dados/`, `estatistica/`, `machine-learning/`), mas o usuário preferiu organizar por **ordem de execução de um projeto real** — abrir a pasta já mostra o caminho a seguir (extrair → tratar → entender → preparar → avaliar → inferir), o que serve melhor ao objetivo de ter um roteiro de apoio pra seguir durante a prática, não só uma referência por assunto.
