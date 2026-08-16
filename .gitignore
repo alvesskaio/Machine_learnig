@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Datasets: dados brutos/tratados não são versionados (grandes e re-baixáveis via Kaggle CLI);
+# dataset-metadata.json de cada dataset FICA versionado (contexto/documentação, é pequeno)
+Datasets/*/raw/
+Datasets/*/processed/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credenciais (nunca versionar)
+kaggle.json
+.kaggle/
