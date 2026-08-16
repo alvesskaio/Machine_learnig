@@ -47,3 +47,24 @@ Log do que foi feito, projeto a projeto.
 
 - `docs/conceitos-estatisticos.md` removido e substituído por `docs/conceitos/`, com 8 arquivos numerados na ordem de um projeto de ML (extração → tratamento → descritiva → distribuição → relação entre variáveis → preparação para modelos → avaliação → inferência), mais um `README.md` de índice. Ver `docs/decisions.md` pro raciocínio da reorganização.
 - Cada arquivo novo já vem com explicação completa, exemplos de código e checkboxes de progresso — inclui as seções de extração e tratamento de dados discutidas, que antes não existiam.
+
+## 2026-08-16 (continuação 7) — Interface Streamlit (portal único)
+
+- Dependência `streamlit` adicionada (`uv add streamlit`).
+- Criado `app.py` na raiz (portal com `st.navigation`) e `projects/iris/page.py` (primeira página: sliders pras 4 medidas, treina a mesma `LogisticRegression` do notebook e prevê a espécie).
+- Testado localmente: `uv run streamlit run app.py` sobe em `localhost:8501`; predição verificada no navegador (medidas médias → previu `Iris-versicolor`).
+- Ver `docs/decisions.md` pro raciocínio de usar um portal único em vez de um app por porta.
+
+## 2026-08-16 (continuação 8) — Seções "Projetos" e "Documentação" no portal
+
+- `app.py` atualizado pra agrupar páginas em seções (`st.navigation` com dict).
+- Criado `docs/page.py`: lista os `.md` de `docs/` (e `docs/conceitos/`) num seletor e renderiza o escolhido.
+- Testado localmente: menu lateral mostra as duas seções, seletor lista os 11 arquivos, markdown renderiza corretamente (checkboxes, código).
+- Ver `docs/decisions.md` pro raciocínio da mudança.
+
+## 2026-08-16 (continuação 9) — Auto-descoberta de projetos na sidebar
+
+- `app.py` reescrito: em vez de listar projetos na mão, escaneia `projects/*/page.py` e monta a seção "Projetos" sozinho.
+- Criado `projects/iris/meta.py` com `TITLE`/`ICON` do projeto (lido separado do `page.py` pra não disparar código Streamlit fora de contexto).
+- Testado localmente: app recarregado no navegador sem erro, Iris aparece normalmente no menu vindo da auto-descoberta.
+- Ver `docs/decisions.md` pro raciocínio (comparação com as 3 opções cogitadas).

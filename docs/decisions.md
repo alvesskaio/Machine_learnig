@@ -49,3 +49,24 @@ Registro de decisões tomadas no projeto, com data e motivo.
   └── 08-inferencia-estatistica.md
   ```
 - **Motivo:** o arquivo único cresceria indefinidamente e misturava níveis de abstração — no rascunho inicial, extração/tratamento de dados (que não são conceitos de estatística) chegaram a ficar dentro de uma seção nomeada "estatística". Cogitamos separar por **área de conhecimento** (`dados/`, `estatistica/`, `machine-learning/`), mas o usuário preferiu organizar por **ordem de execução de um projeto real** — abrir a pasta já mostra o caminho a seguir (extrair → tratar → entender → preparar → avaliar → inferir), o que serve melhor ao objetivo de ter um roteiro de apoio pra seguir durante a prática, não só uma referência por assunto.
+
+## 2026-08-16 — Interface local com Streamlit: portal único multipágina
+
+- **Decisão:** usar [Streamlit](https://streamlit.io/) para dar uma interface aos projetos, com um único `app.py` na raiz que registra uma página por projeto via `st.navigation`/`st.Page`. Cada projeto guarda sua própria página em `projects/<slug>/page.py`, ao lado do `notebook.ipynb`. Sobe tudo com um comando só: `uv run streamlit run app.py`.
+  ```
+  app.py                       # portal: st.navigation() lista as páginas de cada projeto
+  projects/<slug>/
+  ├── notebook.ipynb           # EDA + modelo (exploração)
+  └── page.py                  # interface Streamlit desse projeto (registrada no app.py)
+  ```
+- **Motivo:** o objetivo da pasta é ser um laboratório com vários projetos (um por dataset do Kaggle). A alternativa era um `app.py` independente por projeto, cada um numa porta (`streamlit run projects/<slug>/app.py --server.port ...`) — funciona, mas exige lembrar qual porta é de qual projeto e não tem navegação entre eles. Com o portal único, um comando só sobe tudo e o menu lateral do Streamlit lista os projetos automaticamente; o custo é manter `app.py` atualizado (uma linha nova) toda vez que um projeto ganha interface. Validado localmente: `uv add streamlit`, `app.py` + `projects/iris/page.py` criados, servidor testado em `localhost:8501` com predição funcionando (sliders → `LogisticRegression` já treinado no notebook → espécie prevista).
+
+## 2026-08-16 — Portal com seções "Projetos" e "Documentação"
+
+- **Decisão:** o `app.py` passa a agrupar as páginas em seções usando `st.navigation({"Projetos": [...], "Documentação": [...]})` em vez de uma lista única. A seção "Documentação" tem uma única página (`docs/page.py`) que lista todo `docs/**/*.md` (inclusive `docs/conceitos/`) num `st.selectbox` e renderiza o markdown escolhido — não é uma página por arquivo.
+- **Motivo:** com só o Iris no menu não dava pra perceber que era um laboratório com múltiplas frentes; separar em seções deixa claro que existem "coisas que eu construí" (projetos) e "coisas que eu documentei" (decisões, progresso, roteiro de conceitos). Optamos por 1 página genérica que lê os `.md` dinamicamente em vez de 1 página por arquivo porque `docs/` já cresce com frequência (novos arquivos em `conceitos/`, novos registros em `decisions.md`/`progress.md`) — a lista no seletor se atualiza sozinha, sem precisar tocar em `app.py` a cada novo doc. Validado localmente: seção aparece no menu, seletor lista os 11 arquivos de `docs/` corretamente, markdown (incluindo checkboxes e blocos de código) renderiza certo.
+
+## 2026-08-16 — Auto-descoberta de projetos na sidebar
+
+- **Decisão:** `app.py` não lista mais os projetos na mão. Ele escaneia `projects/*/page.py` e monta a seção "Projetos" automaticamente; cada pasta de projeto ganha um `meta.py` com `TITLE`/`ICON` (ex.: `projects/iris/meta.py`), lido via `exec()` isolado num dict (sem importar o `page.py`, que dispara código Streamlit ao ser executado). Criar um projeto novo = criar a pasta com `page.py` + `meta.py`; zero edição em `app.py`.
+- **Motivo:** avaliamos 3 caminhos — (A) auto-descoberta pura usando o nome da pasta como título, (B) auto-descoberta + metadados no `page.py`, (C) um arquivo de registro central (`projects/registry.py`) listando cada projeto manualmente. Escolhemos uma variação do (B): metadados ficam num `meta.py` separado do `page.py` (não dentro dele) porque `st.Page` executa o `page.py` inteiro sempre que a página é aberta — se `app.py` importasse o `page.py` só pra ler `TITLE`/`ICON`, ele rodaria a interface toda (carregar dados, treinar modelo, chamadas `st.*`) fora do contexto de uma página ativa, o que quebra. Um `meta.py` minúsculo ao lado resolve isso sem esse custo. Ficou mais alinhado ao objetivo de laboratório com muitos projetos do que o registro central (C), que ainda exigiria edição manual a cada projeto novo, só que centralizada. Validado localmente: `app.py` reescrito, `projects/iris/meta.py` criado, app recarregado no navegador sem erro e com o Iris aparecendo normalmente no menu.
