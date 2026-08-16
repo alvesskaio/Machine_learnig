@@ -68,3 +68,9 @@ Log do que foi feito, projeto a projeto.
 - Criado `projects/iris/meta.py` com `TITLE`/`ICON` do projeto (lido separado do `page.py` pra não disparar código Streamlit fora de contexto).
 - Testado localmente: app recarregado no navegador sem erro, Iris aparece normalmente no menu vindo da auto-descoberta.
 - Ver `docs/decisions.md` pro raciocínio (comparação com as 3 opções cogitadas).
+
+## 2026-08-16 (continuação 10) — Cheat sheet de comandos de análise
+
+- Criado `docs/comandos-analise.md`: referência rápida de sintaxe (pandas/numpy/sklearn/scipy) organizada nas mesmas 8 seções de `docs/conceitos/`, cada uma linkando de volta pro arquivo de conceito correspondente pra explicação do "porquê".
+- `docs/conceitos/README.md` atualizado apontando pro novo arquivo.
+- `scipy` adicionado ao projeto (`uv add scipy`), pra rodar os comandos de inferência estatística (t-test, ANOVA, qui-quadrado) da seção 8 de `docs/comandos-analise.md`.

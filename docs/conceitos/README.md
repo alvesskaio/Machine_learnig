@@ -11,4 +11,4 @@ Guia de estudo pessoal, organizado na **ordem real de um projeto de machine lear
 7. [Avaliação de modelos](07-avaliacao-de-modelos.md) — métricas de classificação/regressão, overfitting, cross-validation.
 8. [Inferência estatística](08-inferencia-estatistica.md) — amostra vs população, intervalo de confiança, testes de hipótese.
 
-Ver também: `docs/kaggle-cli.md` (como baixar um dataset novo) e `docs/progress.md` (log de quando cada conceito foi praticado de verdade).
+Ver também: `docs/kaggle-cli.md` (como baixar um dataset novo), `docs/comandos-analise.md` (cheat sheet de sintaxe pandas/numpy/sklearn pra cada passo) e `docs/progress.md` (log de quando cada conceito foi praticado de verdade).
