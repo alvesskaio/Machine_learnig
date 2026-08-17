@@ -2,6 +2,7 @@
 
 Guia de estudo pessoal, organizado na **ordem real de um projeto de machine learning do início ao fim** — abra os arquivos em sequência. Cada um tem explicação, exemplo prático (com o dataset Iris quando possível) e checkboxes pra marcar o que você já domina.
 
+0. [Perguntas e hipóteses](00-perguntas-e-hipoteses.md) — definir o que a análise deve responder, antes de abrir o dataset.
 1. [Extração de dados](01-extracao-de-dados.md) — trazer o dado bruto pro ambiente (CSV, SQL, outros formatos).
 2. [Tratamento e limpeza de dados](02-tratamento-de-dados.md) — duplicatas, valores faltantes, inconsistências, outliers, conversão de tipos.
 3. [Estatística descritiva](03-estatistica-descritiva.md) — média, mediana, desvio padrão, quartis, detecção de outliers.
