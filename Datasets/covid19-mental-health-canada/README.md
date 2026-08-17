@@ -6,7 +6,8 @@ PUMF (Public Use Microdata File) da Statistics Canada — pesquisa em inglês/fr
 - **Licença:** [Open Licence Agreement da Statistics Canada](https://www.statcan.gc.ca/eng/reference/licence) — ver `docs/Read me_OpenLicence_Lisez-moi_LicenceOuverte.txt`.
 - **Arquivo principal:** `raw/iccmh2020rccsm_p.csv` — ~46 mil linhas, colunas codificadas (ex.: `MH_05`, `BH_60A`, `ANXDVGAD`, `DEM_10`).
 - **Documentação:** as colunas são códigos numéricos, não legíveis diretamente — **usar o codebook antes de interpretar qualquer coluna**:
-  - `docs/codebooks/` — dicionário de variáveis/códigos (EN: `ICCMH2020_PUMF_Cdbk*.pdf`; FR: `RCCSM2020_FMGD_LvCds*.pdf`).
+  - `docs/dicionario-dados-pt.md` — **dicionário de dados traduzido/resumido em português**, ponto de partida rápido pra consulta.
+  - `docs/codebooks/` — dicionário de variáveis/códigos original, fonte de verdade (EN: `ICCMH2020_PUMF_Cdbk*.pdf`; FR: `RCCSM2020_FMGD_LvCds*.pdf`).
   - `docs/guides/` — guia de uso do usuário (metodologia, amostragem, ponderação — atenção à coluna de peso amostral `PUMFFACT`).
   - `docs/questionnaires/` — questionário original aplicado na pesquisa.
 
