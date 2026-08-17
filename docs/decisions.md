@@ -66,6 +66,11 @@ Registro de decisões tomadas no projeto, com data e motivo.
 - **Decisão:** o `app.py` passa a agrupar as páginas em seções usando `st.navigation({"Projetos": [...], "Documentação": [...]})` em vez de uma lista única. A seção "Documentação" tem uma única página (`docs/page.py`) que lista todo `docs/**/*.md` (inclusive `docs/conceitos/`) num `st.selectbox` e renderiza o markdown escolhido — não é uma página por arquivo.
 - **Motivo:** com só o Iris no menu não dava pra perceber que era um laboratório com múltiplas frentes; separar em seções deixa claro que existem "coisas que eu construí" (projetos) e "coisas que eu documentei" (decisões, progresso, roteiro de conceitos). Optamos por 1 página genérica que lê os `.md` dinamicamente em vez de 1 página por arquivo porque `docs/` já cresce com frequência (novos arquivos em `conceitos/`, novos registros em `decisions.md`/`progress.md`) — a lista no seletor se atualiza sozinha, sem precisar tocar em `app.py` a cada novo doc. Validado localmente: seção aparece no menu, seletor lista os 11 arquivos de `docs/` corretamente, markdown (incluindo checkboxes e blocos de código) renderiza certo.
 
+## 2026-08-16 — Tratamento de faltantes no Titanic
+
+- **Decisão:** `Cabin` removida (≈77% faltante); `Age` imputada com a mediana (≈20% faltante, mediana é mais robusta a outliers que a média); linhas com `Embarked` faltante (2 linhas) removidas.
+- **Motivo:** volume de faltante de `Cabin` torna a coluna mais ruído que sinal; `Age` tem faltante relevante mas a coluna importa pra análise, então imputar (não descartar) preserva as linhas; `Embarked` tem faltante irrisório, então remover as poucas linhas não distorce o dataset.
+
 ## 2026-08-16 — EDA guiada por perguntas (passo 0 do roteiro)
 
 - **Decisão:** todo dataset novo começa com uma seção "0. Perguntas norteadoras" no notebook (3-5 perguntas específicas, ligadas ao target quando existe), escrita **antes** da extração dos dados. Formalizado como `docs/conceitos/00-perguntas-e-hipoteses.md`, primeiro passo do roteiro.

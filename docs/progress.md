@@ -74,3 +74,14 @@ Log do que foi feito, projeto a projeto.
 - Criado `docs/comandos-analise.md`: referência rápida de sintaxe (pandas/numpy/sklearn/scipy) organizada nas mesmas 8 seções de `docs/conceitos/`, cada uma linkando de volta pro arquivo de conceito correspondente pra explicação do "porquê".
 - `docs/conceitos/README.md` atualizado apontando pro novo arquivo.
 - `scipy` adicionado ao projeto (`uv add scipy`), pra rodar os comandos de inferência estatística (t-test, ANOVA, qui-quadrado) da seção 8 de `docs/comandos-analise.md`.
+
+## 2026-08-16 (continuação 11) — Segundo dataset: Titanic
+
+- Baixado `yasserh/titanic-dataset` (usabilidade 1.0, CSV único) em `Datasets/titanic-dataset/raw/Titanic-Dataset.csv`, com `dataset-metadata.json` versionado, seguindo o padrão de pastas já definido.
+- Criado `projects/titanic-dataset/notebook.ipynb` como esqueleto (só título + célula de extração vazia) — desta vez o usuário pediu para fazer a EDA/análise ele mesmo, com o assistente guiando passo a passo pelo roteiro de `docs/conceitos/` em vez de escrever o notebook inteiro.
+
+## 2026-08-16 (continuação 12) — Kernel do notebook e EDA completa do Titanic (seções 1-5)
+
+- Resolvido erro "requires the ipykernel package": o VS Code estava com o kernel apontando pro Python global (`~\.local\bin\python3.14.exe`) em vez do `.venv` do projeto, que já tinha `ipykernel` instalado via `uv`. Selecionado manualmente o interpretador `.venv\Scripts\python.exe` no seletor de kernel.
+- Desta vez, a pedido explícito do usuário (após o assistente lembrar da preferência de escrever o EDA sozinho e confirmar), o assistente escreveu o notebook completo das seções 1 a 5 do roteiro (`docs/conceitos/01` a `05`): extração (shape/dtypes/head), tratamento (duplicatas, faltantes — ver `decisions.md` —, auditoria de categorias), estatística descritiva (distribuição do target, `describe()`, `value_counts`, boxplots), distribuição (histogramas + skew), relação entre variáveis (heatmap de correlação, taxa de sobrevivência por `Sex`/`Pclass`/`Embarked`).
+- Notebook executado do início ao fim sem erros (`jupyter nbconvert --execute --inplace`).
