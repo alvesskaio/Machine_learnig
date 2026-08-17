@@ -76,6 +76,11 @@ Registro de decisões tomadas no projeto, com data e motivo.
 - **Decisão:** todo dataset novo começa com uma seção "0. Perguntas norteadoras" no notebook (3-5 perguntas específicas, ligadas ao target quando existe), escrita **antes** da extração dos dados. Formalizado como `docs/conceitos/00-perguntas-e-hipoteses.md`, primeiro passo do roteiro.
 - **Motivo:** o usuário notou que, sem uma pergunta guiando, a EDA vira "ficar olhando os dados" sem rumo — gráfico atrás de gráfico sem saber o porquê. Definir as perguntas antes dá propósito a cada seção seguinte (tratamento existe pra não corromper a resposta; relação entre variáveis é onde a maioria das perguntas se responde) e dá um critério claro de "quando parei de analisar" (quando todas as perguntas foram respondidas).
 
+## 2026-08-17 — Dataset externo (não-Kaggle) sem `dataset-metadata.json`
+
+- **Decisão:** o dataset ICC-MH 2020 (Statistics Canada) veio como pasta solta em `~/Downloads`, não do Kaggle. Ao trazer pra `Datasets/covid19-mental-health-canada/`, mantido o padrão `raw/` pro CSV, mas em vez de `dataset-metadata.json` (formato específico do Kaggle) foi criado um `README.md` documentando fonte, licença e apontando pra pasta `docs/` com codebooks/guias/questionários originais.
+- **Motivo:** `dataset-metadata.json` é gerado pelo Kaggle CLI e não existe fora dele; forçar esse formato pra uma fonte diferente (StatCan) seria inventar dado. Um `README.md` cobre a mesma necessidade (saber de onde veio, sob qual licença, como interpretar) de forma que se aplica a qualquer fonte, não só Kaggle.
+
 ## 2026-08-16 — Auto-descoberta de projetos na sidebar
 
 - **Decisão:** `app.py` não lista mais os projetos na mão. Ele escaneia `projects/*/page.py` e monta a seção "Projetos" automaticamente; cada pasta de projeto ganha um `meta.py` com `TITLE`/`ICON` (ex.: `projects/iris/meta.py`), lido via `exec()` isolado num dict (sem importar o `page.py`, que dispara código Streamlit ao ser executado). Criar um projeto novo = criar a pasta com `page.py` + `meta.py`; zero edição em `app.py`.
